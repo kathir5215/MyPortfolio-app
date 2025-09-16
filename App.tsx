@@ -1,28 +1,50 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import 'react-native-gesture-handler';
+import React from 'react';
+import { StatusBar, StyleSheet, useColorScheme } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import MainScreen from './MainScreen';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+const Drawer = createDrawerNavigator();
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <View style={styles.container}>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
-    </View>
+    <NavigationContainer>
+      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} backgroundColor="#080808" />
+      <Drawer.Navigator
+        initialRouteName="Main"
+        screenOptions={{
+          drawerStyle: {
+            backgroundColor: '#1a1a1a',
+            width: 200,
+          },
+          drawerLabelStyle: {
+            color: '#fff',
+            fontSize: 16,
+            fontWeight: '500',
+          },
+          drawerActiveTintColor: '#ff004f',
+          drawerInactiveTintColor: '#ababab',
+          headerStyle: {
+            backgroundColor: '#080808',
+          },
+          headerTintColor: '#fff',
+          headerTitleStyle: {
+            fontWeight: 'bold',
+            color: '#fff',
+          },
+        }}
+      >
+        <Drawer.Screen
+          name="Main"
+          component={MainScreen}
+          options={{ title: 'Portfolio' }}
+        />
+      </Drawer.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
